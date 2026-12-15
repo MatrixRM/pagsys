@@ -8,6 +8,10 @@ Sistema de Pagamentos com Notificação Automática via SMS utilizando Django e 
 
 O **PagSys** é uma aplicação web desenvolvida em Django para gerenciar clientes, produtos, preços e condições de pagamento. O sistema permite a atualização automática de preços e notificação via SMS para clientes sempre que houver redução no preço de um produto que eles já adquiriram.
 
+## Estado do projeto
+
+Aplicação demonstrativa. Utilize dados fictícios e credenciais de teste; o envio de SMS pode gerar custos. A execução e a segurança para produção não foram validadas nesta revisão.
+
 ## Funcionalidades
 
 - Cadastro de **clientes**, **produtos**, **preços** e **condições de pagamento**.
@@ -42,7 +46,7 @@ O **PagSys** é uma aplicação web desenvolvida em Django para gerenciar client
 1. Clone o repositório:
 
    ```bash
-   https://github.com/MatrixRM/pagsys.git
+   git clone https://github.com/MatrixRM/pagsys.git
    cd pagsys
    ```
 
