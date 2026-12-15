@@ -1,16 +1,14 @@
-# PagSys
+# PagSys · Gestão de preços e notificações
 
-Sistema de Pagamentos com Notificação Automática via SMS utilizando Django e Twilio.
+Aplicação demonstrativa em **Django** para gerenciar clientes, produtos e condições de pagamento. A integração com a **Twilio** automatiza o aviso de redução de preço por SMS.
 
----
+## Exemplo fictício de uso
 
-## Descrição
-
-O **PagSys** é uma aplicação web desenvolvida em Django para gerenciar clientes, produtos, preços e condições de pagamento. O sistema permite a atualização automática de preços e notificação via SMS para clientes sempre que houver redução no preço de um produto que eles já adquiriram.
+Uma cliente comprou um produto por R$ 120. Quando o preço cai para R$ 100, o sistema identifica a compra anterior e envia um aviso à cliente. A equipe comercial também pode gerar um relatório em PDF com os preços associados a cada cliente.
 
 ## Estado do projeto
 
-Aplicação demonstrativa. Utilize dados fictícios e credenciais de teste; o envio de SMS pode gerar custos. A execução e a segurança para produção não foram validadas nesta revisão.
+Aplicação demonstrativa. Utilize dados fictícios e credenciais de teste. O envio de SMS pode gerar custos. A execução e a segurança para produção não foram validadas nesta revisão.
 
 ## Funcionalidades
 
@@ -33,100 +31,9 @@ Aplicação demonstrativa. Utilize dados fictícios e credenciais de teste; o en
 
 ---
 
-## Instalação
+## Como avaliar a demonstração
 
-### Requisitos Prévios
-
-- Python 3.10+
-- pip
-- Banco de dados PostgreSQL (ou SQLite para desenvolvimento)
-
-### Passo a Passo
-
-1. Clone o repositório:
-
-   ```bash
-   git clone https://github.com/MatrixRM/pagsys.git
-   cd pagsys
-   ```
-
-2. Crie e ative um ambiente virtual:
-
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # Linux/Mac
-   venv\Scripts\activate  # Windows
-   ```
-
-3. Instale as dependências do projeto:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Configure o banco de dados no arquivo `settings.py` ou crie um arquivo `.env` para armazenar as configurações sensíveis:
-
-   ```env
-   DATABASE_URL=postgres://usuario:senha@localhost:5432/pagsys
-   TWILIO_ACCOUNT_SID=seu_account_sid
-   TWILIO_AUTH_TOKEN=seu_auth_token
-   TWILIO_PHONE_NUMBER=+seu_numero_twilio
-   ```
-
-5. Aplique as migrações:
-
-   ```bash
-   python manage.py migrate
-   ```
-
-6. Inicie o servidor de desenvolvimento:
-
-   ```bash
-   python manage.py runserver
-   ```
-
----
-
-## Uso
-
-### 1. Acesse o Django Admin
-
-- URL: http://127.0.0.1:8000/admin/
-- Utilize as credenciais criadas com o comando:
-  ```bash
-  python manage.py createsuperuser
-  ```
-
-### 2. Teste o Envio de Notificações
-
-- Altere o preço de um produto para um valor menor no Django Admin.
-- Verifique os logs do servidor para mensagens de notificação enviadas.
-- O cliente deve receber o SMS informando sobre a redução de preço.
-
----
-
-## Estrutura do Projeto
-
-```
-pagsys/
-├── api/
-│   ├── models.py        # Modelos de dados
-│   ├── serializers.py   # Serialização de dados para API
-│   ├── views.py         # Lógica das views
-│   ├── utils.py         # Funções auxiliares (Twilio e verificação de preços)
-│   ├── signals.py       # Sinais para notificações automáticas
-│   ├── templates/       # Templates HTML
-│   └── urls.py          # Rotas do app
-├── sistema_pagamentos/
-│   ├── settings.py      # Configurações do Django
-│   ├── urls.py          # Rotas principais
-│   ├── wsgi.py          # Deploy
-├── .env                 # Configurações sensíveis (não versionadas)
-├── requirements.txt     # Dependências do projeto
-└── manage.py            # Gerenciador do Django
-```
-
----
+Em ambiente de teste, cadastre um produto e associe uma compra fictícia a um cliente. Compare o comportamento ao manter, aumentar e reduzir o preço. Apenas a redução deve gerar um aviso. Use um simulador de SMS para evitar envios reais e confira o relatório em PDF.
 
 ## Contribuições
 
@@ -157,7 +64,4 @@ Este projeto está licenciado sob a [MIT License](LICENSE).
 
 ## Contato
 
-Em caso de dúvidas ou sugestões, entre em contato:
-
-- **Email**: robertomanica@yahoo.com.br
-- **LinkedIn**: https://www.linkedin.com/in/roberto-m%C3%A2nica-0876a21b7/
+[Perfil no GitHub](https://github.com/MatrixRM)
